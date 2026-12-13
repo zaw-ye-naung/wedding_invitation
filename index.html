@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f1e5">
+    <meta name="description" content="ဇော်ရဲနောင်နှင့် အေးသန္တာအောင်တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပါရန် ဖိတ်ကြားအပ်ပါသည်။">
+    <title>ဇော်ရဲနောင် &amp; အေးသန္တာအောင် — မင်္ဂလာဖိတ်စာ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="ဇော်ရဲနောင်နှင့် အေးသန္တာအောင်၊ ပင်မစာမျက်နှာ">မင်္ဂလာ</a>
+      <button class="menu-toggle" type="button" aria-label="လမ်းညွှန်မီနူး ဖွင့်ရန်" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="အဓိကလမ်းညွှန်">
+        <a href="#story">ကျွန်ုပ်တို့အကြောင်း</a>
+        <a href="#details">မင်္ဂလာအစီအစဉ်</a>
+        <a href="#travel">ခရီးလမ်းညွှန်</a>
+        <a class="nav-rsvp" href="#rsvp">ပြန်ကြားရန် <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow">မေတ္တာဖြင့် ဖိတ်ကြားအပ်ပါသည်</p>
+          <h1 id="hero-title">ဇော်ရဲနောင် <span>&amp;</span><br>အေးသန္တာအောင်</h1>
+          <p class="hero-subtitle">မင်္ဂလာဆောင်အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပါရန်</p>
+          <div class="hero-rule" aria-hidden="true"><span>❀</span></div>
+          <p class="hero-date">၂၀၂၇ ခုနှစ်၊ အောက်တိုဘာလ ၁၆ ရက်၊ စနေနေ့ <span>·</span> ရန်ကုန်မြို့</p>
+          <a class="button button-light" href="#rsvp">ကြွရောက်မည်ကို ပြန်ကြားရန် <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="scroll-cue" href="#welcome"><span aria-hidden="true">↓</span> ဆက်လက်ကြည့်ရှုရန်</a>
+      </section>
+
+      <section class="welcome section-pad" id="welcome">
+        <p class="eyebrow">မိသားစုနှစ်ဖက်မှ လှိုက်လှဲစွာ</p>
+        <h2>မင်္ဂလာနေ့လေးကို<br><em>အတူဆင်နွှဲကြပါစို့</em></h2>
+        <p class="intro-copy">ကျွန်ုပ်တို့၏ ဘဝအမှတ်တရနေ့လေးတွင် ချစ်ခင်ရသူများနှင့်အတူ ရယ်မောပျော်ရွှင်ဖို့ မျှော်လင့်နေပါသည်။ မိသားစုနှစ်ဖက်၏ မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။</p>
+        <div class="countdown" aria-label="မင်္ဂလာပွဲကျင်းပရန် ကျန်ရှိသည့်အချိန်">
+          <div class="countdown-item"><span class="count-number" id="days">—</span><span class="count-label">ရက်</span></div>
+          <div class="countdown-item"><span class="count-number" id="hours">—</span><span class="count-label">နာရီ</span></div>
+          <div class="countdown-item"><span class="count-number" id="minutes">—</span><span class="count-label">မိနစ်</span></div>
+          <div class="countdown-item"><span class="count-number" id="seconds">—</span><span class="count-label">စက္ကန့်</span></div>
+        </div>
+        <p class="countdown-caption" id="countdown-caption">မင်္ဂလာနေ့လေးကို စောင့်မျှော်နေပါသည်</p>
+      </section>
+
+      <section class="story section-pad" id="story">
+        <div class="story-image image-frame">
+          <span class="image-emblem" aria-hidden="true">❀</span>
+          <span class="image-caption">အမှတ်တရ မင်္ဂလာနေ့လေး</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">နှစ်ဦးသား၏ အမှတ်တရ</p>
+          <h2>ချစ်ခြင်းမေတ္တာမှ<br><em>မင်္ဂလာဘဝသစ်ဆီသို့</em></h2>
+          <p>မိသားစုနှင့် မိတ်ဆွေတို့၏ နွေးထွေးသော ဝန်းရံမှုအောက်တွင် ကျွန်ုပ်တို့နှစ်ဦး၏ ချစ်ခြင်းမေတ္တာ ပိုမိုခိုင်မြဲလာခဲ့ပါသည်။</p>
+          <p>ယခုအခါ မင်္ဂလာဘဝသစ်ကို အတူစတင်တော့မည်ဖြစ်၍ အမှတ်တရနေ့လေးကို ချစ်ခင်ရသူများနှင့်အတူ ပျော်ရွှင်စွာ ဆင်နွှဲလိုပါသည်။</p>
+          <p class="signature">မေတ္တာဖြင့်၊ ဇော်ရဲနောင် &amp; အေးသန္တာအောင်</p>
+        </div>
+      </section>
+
+      <section class="details section-pad" id="details">
+        <div class="section-heading">
+          <p class="eyebrow">မင်္ဂလာပွဲ အစီအစဉ်</p>
+          <h2>မင်္ဂလာနေ့၏ <em>အစီအစဉ်များ</em></h2>
+          <p>မိသားစုနှစ်ဖက်နှင့်အတူ ပျော်ရွှင်စွာ ဆင်နွှဲကြမည့် နေ့ရက်လေး။</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">၀၁</span>
+            <p class="eyebrow">မင်္ဂလာအခမ်းအနား</p>
+            <h3>မင်္ဂလာဆောင်အခမ်းအနား</h3>
+            <p>ရန်ကုန်မြို့ရှိ မင်္ဂလာခန်းမ<br>ခန်းမအမည်နှင့် လိပ်စာကို အတည်ပြုပြီး ထည့်သွင်းရန်</p>
+            <p class="detail-time">ညနေ ၄ နာရီ</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">၀၂</span>
+            <p class="eyebrow">ဧည့်ခံကျွေးမွေးခြင်း</p>
+            <h3>မင်္ဂလာဧည့်ခံပွဲ</h3>
+            <p>မိသားစု၊ မိတ်ဆွေများနှင့်အတူ<br>ညစာသုံးဆောင်၍ ပျော်ရွှင်စွာ ဆင်နွှဲရန်</p>
+            <p class="detail-time">ညနေ ၅ နာရီမှ စတင်ပါမည်</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">၀၃</span>
+            <p class="eyebrow">ဝတ်စားဆင်ယင်မှု</p>
+            <h3>မြန်မာရိုးရာဝတ်စုံ</h3>
+            <p>မြန်မာ့ရိုးရာဝတ်စုံ သို့မဟုတ်<br>သပ်ရပ်လှပသော မင်္ဂလာဝတ်စုံဖြင့် ကြွရောက်ပါ။</p>
+            <p class="detail-time">ရိုးရာဝတ်စုံများကို ကြိုဆိုပါသည်</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band" aria-label="မင်္ဂလာဆုမွန်">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>မေတ္တာဖြင့် အတူလက်တွဲ<br>ပျော်ရွှင်သော ဘဝသစ်ကို တည်ဆောက်ကြပါစို့</blockquote>
+        <p class="eyebrow">ဇော်ရဲနောင် &amp; အေးသန္တာအောင်</p>
+      </section>
+
+      <section class="travel section-pad" id="travel">
+        <div class="travel-copy">
+          <p class="eyebrow">ကြွရောက်ရန် လမ်းညွှန်</p>
+          <h2>မင်္ဂလာပွဲသို့ <em>လာရောက်ရန်</em></h2>
+          <p>မင်္ဂလာပွဲကို ရန်ကုန်မြို့တွင် ကျင်းပမည်ဖြစ်ပါသည်။ ခန်းမအမည်၊ လိပ်စာနှင့် လမ်းညွှန်အချက်အလက်များကို အတည်ပြုပြီး ထပ်မံဖြည့်စွက်ပါမည်။</p>
+          <div class="travel-note">
+            <span class="travel-note-icon" aria-hidden="true">✳</span>
+            <p><strong>လာရောက်ရန်</strong><br>အတည်ပြုထားသော ခန်းမလိပ်စာနှင့် သွားလာရေးလမ်းညွှန်ကို မင်္ဂလာပွဲမတိုင်မီ ထည့်သွင်းပေးပါမည်။</p>
+          </div>
+          <div class="travel-note">
+            <span class="travel-note-icon" aria-hidden="true">✳</span>
+            <p><strong>တည်းခိုရန်</strong><br>အနီးအနားရှိ တည်းခိုရန်နေရာများကို အတည်ပြုပြီးနောက် မျှဝေပေးပါမည်။</p>
+          </div>
+          <a class="text-link" href="https://maps.google.com/?q=Yangon+Myanmar" target="_blank" rel="noreferrer">ရန်ကုန်မြို့ကို မြေပုံတွင် ကြည့်ရန် <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="travel-image image-frame">
+          <span class="image-emblem" aria-hidden="true">✿</span>
+          <span class="image-caption">ရန်ကုန်မြို့၏ အလှတရား</span>
+        </div>
+      </section>
+
+      <section class="rsvp section-pad" id="rsvp">
+        <div class="rsvp-inner">
+          <p class="eyebrow">ကြွရောက်မည်ကို ပြန်ကြားပေးပါ</p>
+          <h2><em>ကြွရောက်ချီးမြှင့်နိုင်ပါမည်လား</em></h2>
+          <p class="rsvp-intro">၂၀၂၇ ခုနှစ်၊ ဩဂုတ်လ ၁၆ ရက်နေ့ နောက်ဆုံးထား၍ ပြန်ကြားပေးပါရန်။<br>လူကြီးမင်းတို့ ကြွရောက်နိုင်မည်ကို သိရှိလိုပါသည်။</p>
+          <form id="rsvp-form">
+            <div class="form-row">
+              <label for="guest-name">အမည်</label>
+              <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="အမည်အပြည့်အစုံ" required>
+            </div>
+            <div class="form-row">
+              <label for="guest-email">အီးမေးလ်လိပ်စာ</label>
+              <input id="guest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <fieldset class="form-row attendance-fieldset">
+              <legend>ကြွရောက်နိုင်ပါမည်လား</legend>
+              <label class="radio-option"><input type="radio" name="attendance" value="yes" required> <span>ဝမ်းမြောက်စွာ ကြွရောက်ပါမည်</span></label>
+              <label class="radio-option"><input type="radio" name="attendance" value="no"> <span>မကြွရောက်နိုင်သည့်အတွက် ဝမ်းနည်းပါသည်</span></label>
+            </fieldset>
+            <div class="form-row">
+              <label for="guest-count">ကြွရောက်မည့် ဧည့်သည်အရေအတွက်</label>
+              <select id="guest-count" name="guests" disabled>
+                <option value="1">ဧည့်သည် ၁ ဦး</option>
+                <option value="2">ဧည့်သည် ၂ ဦး</option>
+                <option value="3">ဧည့်သည် ၃ ဦး</option>
+                <option value="4">ဧည့်သည် ၄ ဦး</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="dietary">အစားအသောက်ဆိုင်ရာ မှတ်ချက် <span class="optional">(မဖြစ်မနေ မဟုတ်ပါ)</span></label>
+              <textarea id="dietary" name="dietary" rows="3" placeholder="ဓာတ်မတည့်မှု သို့မဟုတ် အစားအသောက်လိုအပ်ချက်"></textarea>
+            </div>
+            <button class="button button-dark" type="submit">ပြန်ကြားချက် ပေးပို့ရန် <span aria-hidden="true">↗</span></button>
+            <p class="demo-note">သရုပ်ပြဖိတ်စာသာဖြစ်ပါသည်။ ပြန်ကြားချက်ကို ပေးပို့ခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်း မပြုပါ။</p>
+            <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="#home">မင်္ဂလာ</a>
+      <p>မင်္ဂလာနေ့လေးတွင် ဆုံတွေ့ကြပါစို့။</p>
+      <p class="footer-date">၂၀၂၇ ခုနှစ်၊ အောက်တိုဘာလ ၁၆ ရက် <span>·</span> ရန်ကုန်မြို့</p>
+      <div class="footer-trademark">
+        <img src="Academy.png" alt="Tundra Academy logo">
+        <span aria-hidden="true">™</span>
+      </div>
+    </footer>
+  </body>
+</html>

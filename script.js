@@ -1,0 +1,81 @@
+const weddingDate = new Date("2027-10-16T16:00:00+06:30");
+const countdownCaption = document.querySelector("#countdown-caption");
+
+function toMyanmarDigits(value) {
+  return String(value).replace(/[0-9]/g, (digit) => "၀၁၂၃၄၅၆၇၈၉"[digit]);
+}
+
+function updateCountdown() {
+  const difference = weddingDate.getTime() - Date.now();
+  if (difference <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach((id) => {
+      document.querySelector(`#${id}`).textContent = "၀";
+    });
+    countdownCaption.textContent = "ယနေ့ မင်္ဂလာနေ့လေး — ပျော်ရွှင်စွာ ဆင်နွှဲကြပါစို့။";
+    return;
+  }
+
+  const values = {
+    days: Math.floor(difference / 86400000),
+    hours: Math.floor((difference % 86400000) / 3600000),
+    minutes: Math.floor((difference % 3600000) / 60000),
+    seconds: Math.floor((difference % 60000) / 1000),
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    document.querySelector(`#${id}`).textContent = toMyanmarDigits(String(value).padStart(2, "0"));
+  });
+}
+
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#main-nav");
+
+function setMenuOpen(isOpen) {
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "လမ်းညွှန်မီနူး ပိတ်ရန်" : "လမ်းညွှန်မီနူး ဖွင့်ရန်");
+  mainNav.classList.toggle("is-open", isOpen);
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+mainNav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenuOpen(false);
+});
+
+const rsvpForm = document.querySelector("#rsvp-form");
+const guestCount = document.querySelector("#guest-count");
+const formMessage = document.querySelector("#form-message");
+
+rsvpForm.elements.attendance.forEach((choice) => {
+  choice.addEventListener("change", () => {
+    const attending = rsvpForm.elements.attendance.value === "yes";
+    guestCount.disabled = !attending;
+    if (!attending) guestCount.value = "1";
+    formMessage.hidden = true;
+  });
+});
+
+rsvpForm.addEventListener("input", () => {
+  formMessage.hidden = true;
+});
+
+rsvpForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(rsvpForm);
+  const name = formData.get("name").trim();
+  const attendance = formData.get("attendance");
+
+  formMessage.textContent = attendance === "yes"
+    ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို မှတ်တမ်းတင်ထားပါသည်။ သရုပ်ပြဖောင်သာဖြစ်၍ ပေးပို့ခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်း မပြုပါ။`
+    : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ သရုပ်ပြဖောင်သာဖြစ်၍ ပြန်ကြားချက်ကို ပေးပို့ခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်း မပြုပါ။`;
+  formMessage.hidden = false;
+});
