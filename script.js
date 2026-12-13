@@ -54,7 +54,6 @@ document.addEventListener("keydown", (event) => {
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
 const formMessage = document.querySelector("#form-message");
-const RSVP_STORAGE_KEY = "wedding-rsvp-responses";
 
 rsvpForm.elements.attendance.forEach((choice) => {
   choice.addEventListener("change", () => {
@@ -69,32 +68,35 @@ rsvpForm.addEventListener("input", () => {
   formMessage.hidden = true;
 });
 
-rsvpForm.addEventListener("submit", (event) => {
+rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const submitButton = rsvpForm.querySelector('button[type="submit"]');
   const formData = new FormData(rsvpForm);
   const name = formData.get("name").trim();
-  const email = formData.get("email").trim();
   const attendance = formData.get("attendance");
-  const response = {
-    name,
-    email,
-    attendance,
-    guests: attendance === "yes" ? Number(guestCount.value) : 0,
-    dietary: formData.get("dietary").trim(),
-    submittedAt: new Date().toISOString(),
-  };
+  formData.set("name", name);
+  formData.set("email", formData.get("email").trim());
+  formData.set("guests", attendance === "yes" ? guestCount.value : "0");
+  formData.set("dietary", formData.get("dietary").trim());
 
-  try {
-    const savedResponses = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || "[]");
-    const responses = Array.isArray(savedResponses) ? savedResponses : [];
-    responses.push(response);
-    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(responses));
-
-    formMessage.textContent = attendance === "yes"
-      ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို ဤစက်၏ browser တွင် သိမ်းဆည်းပြီးပါပြီ။`
-      : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ ပြန်ကြားချက်ကို ဤစက်၏ browser တွင် သိမ်းဆည်းပြီးပါပြီ။`;
-  } catch {
-    formMessage.textContent = "ပြန်ကြားချက်ကို သိမ်းဆည်း၍ မရပါ။ Browser ၏ local storage ကို ဖွင့်ထားကြောင်း စစ်ဆေးပေးပါ။";
-  }
+  submitButton.disabled = true;
+  formMessage.textContent = "ပြန်ကြားချက် ပေးပို့နေပါသည်။";
   formMessage.hidden = false;
+  try {
+    const response = await fetch(rsvpForm.action, {
+      method: "POST",
+      body: formData,
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error("RSVP submission failed");
+    formMessage.textContent = attendance === "yes"
+      ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို ပေးပို့ပြီးပါပြီ။`
+      : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ ပြန်ကြားချက်ကို ပေးပို့ပြီးပါပြီ။`;
+    rsvpForm.reset();
+    guestCount.disabled = true;
+  } catch {
+    formMessage.textContent = "ပြန်ကြားချက် ပေးပို့၍ မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပေးပါ။";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
