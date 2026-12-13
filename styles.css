@@ -123,13 +123,13 @@ h2 em { color: var(--olive); font-weight: 400; font-style: normal; }
 .form-message { margin: 15px 0 0; padding: 12px; background: #e5e9dd; color: var(--ink); font-size: 12px; text-align: center; }
 .form-message[hidden] { display: none; }
 
-.site-footer { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; padding: 30px 20px; background: var(--ink); color: #f7f1e5; text-align: center; }
+.site-footer { position: relative; display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; padding: 30px 20px; background: var(--ink); color: #f7f1e5; text-align: center; }
 .footer-mark { font-size: 26px; }
 .site-footer p { margin: 5px 0; color: #e6d9c4; font-family: var(--serif); font-size: 13px; }
 .site-footer .footer-date { margin-top: 13px; color: #d3b879; font-family: var(--sans); font-size: 11px; font-weight: 600; }
 .footer-date span { padding: 0 5px; }
-.footer-trademark { display: flex; align-items: flex-start; gap: 4px; margin-top: 15px; color: #d3b879; font-family: Arial, sans-serif; font-size: 11px; }
-.footer-trademark img { display: block; width: 64px; height: 64px; object-fit: contain; }
+.footer-trademark { position: absolute; bottom: 50%; left: 7.2%; display: flex; align-items: flex-start; gap: 3px; margin-top: 0; color: #d3b879; font-family: Arial, sans-serif; font-size: 9px; transform: translateY(50%); }
+.footer-trademark img { display: block; width: 36px; height: 36px; object-fit: contain; }
 
 @media (min-width: 1500px) { .hero { min-height: 820px; } }
 @media (max-width: 760px) {
@@ -157,6 +157,7 @@ h2 em { color: var(--olive); font-weight: 400; font-style: normal; }
   .travel-copy { max-width: 600px; }
   .travel-image { height: min(440px, 90vw); }
   .quote-band { padding: 61px 18px; }
+  .footer-trademark { left: 6%; }
 }
 @media (max-width: 420px) {
   .countdown { max-width: 340px; }

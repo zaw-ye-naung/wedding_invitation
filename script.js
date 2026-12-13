@@ -54,6 +54,7 @@ document.addEventListener("keydown", (event) => {
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
 const formMessage = document.querySelector("#form-message");
+const RSVP_STORAGE_KEY = "wedding-rsvp-responses";
 
 rsvpForm.elements.attendance.forEach((choice) => {
   choice.addEventListener("change", () => {
@@ -72,10 +73,28 @@ rsvpForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(rsvpForm);
   const name = formData.get("name").trim();
+  const email = formData.get("email").trim();
   const attendance = formData.get("attendance");
+  const response = {
+    name,
+    email,
+    attendance,
+    guests: attendance === "yes" ? Number(guestCount.value) : 0,
+    dietary: formData.get("dietary").trim(),
+    submittedAt: new Date().toISOString(),
+  };
 
-  formMessage.textContent = attendance === "yes"
-    ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို မှတ်တမ်းတင်ထားပါသည်။ သရုပ်ပြဖောင်သာဖြစ်၍ ပေးပို့ခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်း မပြုပါ။`
-    : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ သရုပ်ပြဖောင်သာဖြစ်၍ ပြန်ကြားချက်ကို ပေးပို့ခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်း မပြုပါ။`;
+  try {
+    const savedResponses = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || "[]");
+    const responses = Array.isArray(savedResponses) ? savedResponses : [];
+    responses.push(response);
+    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(responses));
+
+    formMessage.textContent = attendance === "yes"
+      ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို ဤစက်၏ browser တွင် သိမ်းဆည်းပြီးပါပြီ။`
+      : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ ပြန်ကြားချက်ကို ဤစက်၏ browser တွင် သိမ်းဆည်းပြီးပါပြီ။`;
+  } catch {
+    formMessage.textContent = "ပြန်ကြားချက်ကို သိမ်းဆည်း၍ မရပါ။ Browser ၏ local storage ကို ဖွင့်ထားကြောင်း စစ်ဆေးပေးပါ။";
+  }
   formMessage.hidden = false;
 });
