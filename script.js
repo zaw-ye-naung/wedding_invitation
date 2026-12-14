@@ -94,6 +94,10 @@ mainNav.addEventListener("click", (event) => {
   if (event.target.closest("a")) setMenuOpen(false);
 });
 
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".site-header")) setMenuOpen(false);
+});
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenuOpen(false);
 });
