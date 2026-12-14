@@ -53,50 +53,32 @@ document.addEventListener("keydown", (event) => {
 
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
-const formMessage = document.querySelector("#form-message");
+const rsvpThankYou = document.querySelector("#rsvp-thank-you");
 
 rsvpForm.elements.attendance.forEach((choice) => {
   choice.addEventListener("change", () => {
-    const attending = rsvpForm.elements.attendance.value === "yes";
+    const attending = rsvpForm.elements.attendance.value === "attending";
     guestCount.disabled = !attending;
-    if (!attending) guestCount.value = "1";
-    formMessage.hidden = true;
+    if (!attending) guestCount.value = "guest-1";
   });
 });
 
-rsvpForm.addEventListener("input", () => {
-  formMessage.hidden = true;
+rsvpForm.addEventListener("submit", () => {
+  const attending = rsvpForm.elements.attendance.value === "attending";
+  const guestValues = {
+    "guest-1": "1",
+    "guest-2": "2",
+    "guest-3": "3",
+    "guest-4": "4",
+  };
+
+  document.querySelector("#google-name").value = document.querySelector("#guest-name").value.trim();
+  document.querySelector("#google-phone").value = document.querySelector("#guest-phone").value.trim();
+  document.querySelector("#google-attendance").value = attending ? "yes" : "no";
+  document.querySelector("#google-guests").value = attending ? guestValues[guestCount.value] : "1";
+  document.querySelector("#google-wishes").value = document.querySelector("#guest-wishes").value.trim();
+  rsvpForm.hidden = true;
+  rsvpThankYou.hidden = false;
+  rsvpThankYou.focus();
 });
 
-rsvpForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const submitButton = rsvpForm.querySelector('button[type="submit"]');
-  const formData = new FormData(rsvpForm);
-  const name = formData.get("name").trim();
-  const attendance = formData.get("attendance");
-  formData.set("name", name);
-  formData.set("email", formData.get("email").trim());
-  formData.set("guests", attendance === "yes" ? guestCount.value : "0");
-  formData.set("dietary", formData.get("dietary").trim());
-
-  submitButton.disabled = true;
-  formMessage.textContent = "ပြန်ကြားချက် ပေးပို့နေပါသည်။";
-  formMessage.hidden = false;
-  try {
-    const response = await fetch(rsvpForm.action, {
-      method: "POST",
-      body: formData,
-      headers: { Accept: "application/json" },
-    });
-    if (!response.ok) throw new Error("RSVP submission failed");
-    formMessage.textContent = attendance === "yes"
-      ? `ကျေးဇူးတင်ပါသည်၊ ${name}။ ဧည့်သည် ${toMyanmarDigits(guestCount.value)} ဦး ကြွရောက်မည့် ပြန်ကြားချက်ကို ပေးပို့ပြီးပါပြီ။`
-      : `အသိပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်၊ ${name}။ ပြန်ကြားချက်ကို ပေးပို့ပြီးပါပြီ။`;
-    rsvpForm.reset();
-    guestCount.disabled = true;
-  } catch {
-    formMessage.textContent = "ပြန်ကြားချက် ပေးပို့၍ မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပေးပါ။";
-  } finally {
-    submitButton.disabled = false;
-  }
-});

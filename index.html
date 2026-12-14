@@ -22,6 +22,7 @@
         <a href="#story">ကျွန်ုပ်တို့အကြောင်း</a>
         <a href="#details">မင်္ဂလာအစီအစဉ်</a>
         <a href="#travel">ခရီးလမ်းညွှန်</a>
+        <a href="responses.html">ပြန်ကြားချက်များ</a>
         <a class="nav-rsvp" href="#rsvp">ပြန်ကြားရန် <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -130,37 +131,44 @@
           <p class="eyebrow">ကြွရောက်မည်ကို ပြန်ကြားပေးပါ</p>
           <h2><em>ကြွရောက်ချီးမြှင့်နိုင်ပါမည်လား</em></h2>
           <p class="rsvp-intro">၂၀၂၇ ခုနှစ်၊ ဩဂုတ်လ ၁၆ ရက်နေ့ နောက်ဆုံးထား၍ ပြန်ကြားပေးပါရန်။<br>လူကြီးမင်းတို့ ကြွရောက်နိုင်မည်ကို သိရှိလိုပါသည်။</p>
-          <form id="rsvp-form" action="https://formspree.io/f/xqpbqbya" method="post">
+          <form id="rsvp-form" action="https://docs.google.com/forms/d/e/1FAIpQLScncM_Xu7Pu65d6pCIK8P7Hut0wznz5SyAxN5MpBe0dHF_VlA/formResponse" method="post" target="google-form-response">
+            <input id="google-name" type="hidden" name="entry.829246128">
+            <input id="google-phone" type="hidden" name="entry.125718444">
+            <input id="google-attendance" type="hidden" name="entry.2005283369">
+            <input id="google-guests" type="hidden" name="entry.1868487344">
+            <input id="google-wishes" type="hidden" name="entry.449740810">
             <div class="form-row">
               <label for="guest-name">အမည်</label>
-              <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="အမည်အပြည့်အစုံ" required>
+              <input id="guest-name" type="text" autocomplete="name" placeholder="အမည်အပြည့်အစုံ" required>
             </div>
             <div class="form-row">
-              <label for="guest-email">အီးမေးလ်လိပ်စာ</label>
-              <input id="guest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <label for="guest-phone">ဖုန်းနံပါတ်</label>
+              <input id="guest-phone" type="tel" autocomplete="tel" placeholder="ဖုန်းနံပါတ်" required>
             </div>
             <fieldset class="form-row attendance-fieldset">
               <legend>ကြွရောက်နိုင်ပါမည်လား</legend>
-              <label class="radio-option"><input type="radio" name="attendance" value="yes" required> <span>ဝမ်းမြောက်စွာ ကြွရောက်ပါမည်</span></label>
-              <label class="radio-option"><input type="radio" name="attendance" value="no"> <span>မကြွရောက်နိုင်သည့်အတွက် ဝမ်းနည်းပါသည်</span></label>
+              <label class="radio-option"><input type="radio" name="attendance" value="attending" required> <span>ဝမ်းမြောက်စွာ ကြွရောက်ပါမည်</span></label>
+              <label class="radio-option"><input type="radio" name="attendance" value="not-attending"> <span>မကြွရောက်နိုင်သည့်အတွက် ဝမ်းနည်းပါသည်</span></label>
             </fieldset>
             <div class="form-row">
               <label for="guest-count">ကြွရောက်မည့် ဧည့်သည်အရေအတွက်</label>
-              <select id="guest-count" name="guests" disabled>
-                <option value="1">ဧည့်သည် ၁ ဦး</option>
-                <option value="2">ဧည့်သည် ၂ ဦး</option>
-                <option value="3">ဧည့်သည် ၃ ဦး</option>
-                <option value="4">ဧည့်သည် ၄ ဦး</option>
+              <select id="guest-count" disabled>
+                <option value="guest-1">ဧည့်သည် ၁ ဦး</option>
+                <option value="guest-2">ဧည့်သည် ၂ ဦး</option>
+                <option value="guest-3">ဧည့်သည် ၃ ဦး</option>
+                <option value="guest-4">ဧည့်သည် ၄ ဦး</option>
               </select>
             </div>
             <div class="form-row">
-              <label for="dietary">အစားအသောက်ဆိုင်ရာ မှတ်ချက် <span class="optional">(မဖြစ်မနေ မဟုတ်ပါ)</span></label>
-              <textarea id="dietary" name="dietary" rows="3" placeholder="ဓာတ်မတည့်မှု သို့မဟုတ် အစားအသောက်လိုအပ်ချက်"></textarea>
+              <label for="guest-wishes">ဆုတောင်းစကား <span class="optional">(မဖြစ်မနေ မဟုတ်ပါ)</span></label>
+              <textarea id="guest-wishes" rows="3" placeholder="ဆုတောင်းစကား ရေးသားပေးပါ"></textarea>
             </div>
             <button class="button button-dark" type="submit">ပြန်ကြားချက် ပေးပို့ရန် <span aria-hidden="true">↗</span></button>
-            <p class="demo-note">ပြန်ကြားချက်ကို Formspree မှတစ်ဆင့် ပေးပို့သိမ်းဆည်းပါမည်။</p>
-            <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+          
           </form>
+          <p class="form-message" id="rsvp-thank-you" role="status" tabindex="-1" hidden>ပြန်ကြားချက်ပေးပို့မှုအတွက် ကျေးဇူးတင်ပါသည်။ မင်္ဂလာနေ့တွင် တွေ့ဆုံကြပါစို့။</p>
+          <iframe name="google-form-response" title="Google Form ပြန်ကြားချက်ပေးပို့မှု" hidden></iframe>
+        
         </div>
       </section>
     </main>
