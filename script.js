@@ -95,7 +95,7 @@ mainNav.addEventListener("click", (event) => {
 });
 
 document.addEventListener("click", (event) => {
-  if (!event.target.closest(".site-header")) setMenuOpen(false);
+  if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
 });
 
 document.addEventListener("keydown", (event) => {
