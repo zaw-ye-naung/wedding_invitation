@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f1e5">
-    <meta name="description" content="ဇော်ရဲနောင်နှင့် အေးသန္တာအောင်တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပါရန် ဖိတ်ကြားအပ်ပါသည်။">
-    <title>ဇော်ရဲနောင် &amp; အေးသန္တာအောင် — မင်္ဂလာဖိတ်စာ</title>
+    <meta name="description" content="မောင်အောင်ထက်ခိုင်နှင့် မခင်သီတာမွန်တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပါရန် ဖိတ်ကြားအပ်ပါသည်။">
+    <title>မောင်အောင်ထက်ခိုင် &amp; မခင်သီတာမွန် — မင်္ဂလာဖိတ်စာ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="invitation-closed">
     <header class="site-header">
-      <a class="wordmark" href="#home" aria-label="ဇော်ရဲနောင်နှင့် အေးသန္တာအောင်၊ ပင်မစာမျက်နှာ">မင်္ဂလာ</a>
+      <a class="wordmark" href="#home" aria-label="မောင်အောင်ထက်ခိုင်နှင့် မခင်သီတာမွန်၊ ပင်မစာမျက်နှာ">မင်္ဂလာ</a>
       <button class="menu-toggle" type="button" aria-label="လမ်းညွှန်မီနူး ဖွင့်ရန်" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span>
       </button>
@@ -28,11 +28,26 @@
     </header>
 
     <main>
+      <section class="envelope-intro" aria-labelledby="envelope-title">
+        <div class="envelope-intro-content">
+          <p class="eyebrow envelope-eyebrow">မင်္ဂလာဖိတ်စာ</p>
+          <h1 id="envelope-title">သင့်အတွက် ဖိတ်စာတစ်စောင်</h1>
+          <div class="envelope-scene" id="envelope-scene">
+            <div class="envelope-letter"><span>မောင်အောင်ထက်ခိုင်<br>&amp;<br>မခင်သီတာမွန်</span></div>
+            <div class="envelope-back"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <button class="envelope-seal" id="open-invitation" type="button" aria-label="တံဆိပ်ကို နှိပ်၍ ဖိတ်စာဖွင့်ရန်" aria-controls="home">❀</button>
+          </div>
+          <p class="envelope-hint" id="envelope-status" role="status" aria-live="polite">ဖိတ်စာဖွင့်ရန် အလယ်ရှိ တံဆိပ်ကို နှိပ်ပါ</p>
+        </div>
+      </section>
+
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow">မေတ္တာဖြင့် ဖိတ်ကြားအပ်ပါသည်</p>
-          <h1 id="hero-title">ဇော်ရဲနောင် <span>&amp;</span><br>အေးသန္တာအောင်</h1>
+          <h1 id="hero-title">မောင်အောင်ထက်ခိုင် <span>&amp;</span><br>မခင်သီတာမွန်</h1>
           <p class="hero-subtitle">မင်္ဂလာဆောင်အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပါရန်</p>
           <div class="hero-rule" aria-hidden="true"><span>❀</span></div>
           <p class="hero-date">၂၀၂၇ ခုနှစ်၊ အောက်တိုဘာလ ၁၆ ရက်၊ စနေနေ့ <span>·</span> ရန်ကုန်မြို့</p>
@@ -64,7 +79,7 @@
           <h2>ချစ်ခြင်းမေတ္တာမှ<br><em>မင်္ဂလာဘဝသစ်ဆီသို့</em></h2>
           <p>မိသားစုနှင့် မိတ်ဆွေတို့၏ နွေးထွေးသော ဝန်းရံမှုအောက်တွင် ကျွန်ုပ်တို့နှစ်ဦး၏ ချစ်ခြင်းမေတ္တာ ပိုမိုခိုင်မြဲလာခဲ့ပါသည်။</p>
           <p>ယခုအခါ မင်္ဂလာဘဝသစ်ကို အတူစတင်တော့မည်ဖြစ်၍ အမှတ်တရနေ့လေးကို ချစ်ခင်ရသူများနှင့်အတူ ပျော်ရွှင်စွာ ဆင်နွှဲလိုပါသည်။</p>
-          <p class="signature">မေတ္တာဖြင့်၊ ဇော်ရဲနောင် &amp; အေးသန္တာအောင်</p>
+          <p class="signature">မေတ္တာဖြင့်၊ မောင်အောင်ထက်ခိုင် &amp; မခင်သီတာမွန်</p>
         </div>
       </section>
 
@@ -102,7 +117,7 @@
       <section class="quote-band" aria-label="မင်္ဂလာဆုမွန်">
         <span class="quote-mark" aria-hidden="true">“</span>
         <blockquote>မေတ္တာဖြင့် အတူလက်တွဲ<br>ပျော်ရွှင်သော ဘဝသစ်ကို တည်ဆောက်ကြပါစို့</blockquote>
-        <p class="eyebrow">ဇော်ရဲနောင် &amp; အေးသန္တာအောင်</p>
+        <p class="eyebrow">မောင်အောင်ထက်ခိုင် &amp; မခင်သီတာမွန်</p>
       </section>
 
       <section class="travel section-pad" id="travel">
@@ -166,6 +181,34 @@
             <button class="button button-dark" type="submit">ပြန်ကြားချက် ပေးပို့ရန် <span aria-hidden="true">↗</span></button>
           
           </form>
+          <section class="gift-section" aria-labelledby="gift-title">
+            <p class="eyebrow">မေတ္တာလက်ဖွဲ့</p>
+            <p class="gift-intro">လက်ဖွဲ့ငွေ ပေးပို့လိုပါက အောက်ပါ QR ကုဒ်များထဲမှ ရွေးချယ်အသုံးပြုနိုင်ပါသည်။</p>
+            <div class="gift-carousel" id="gift-carousel" role="group" aria-label="လက်ဖွဲ့ငွေ ပေးပို့ရန် QR ကုဒ်များ">
+              <div class="gift-slide" data-gift-slide role="group" aria-roledescription="slide" aria-label="၁ / ၃">
+                <p class="gift-provider">KBZPay</p>
+                <img src="kbz.jpg" alt="KBZPay ဖြင့် လက်ဖွဲ့ငွေ ပေးပို့ရန် QR ကုဒ်" loading="lazy">
+              </div>
+              <div class="gift-slide" data-gift-slide role="group" aria-roledescription="slide" aria-label="၂ / ၃" hidden>
+                <p class="gift-provider">AYA Pay</p>
+                <img src="aya.jpg" alt="AYA Pay ဖြင့် လက်ဖွဲ့ငွေ ပေးပို့ရန် QR ကုဒ်" loading="lazy">
+              </div>
+              <div class="gift-slide" data-gift-slide role="group" aria-roledescription="slide" aria-label="၃ / ၃" hidden>
+                <p class="gift-provider">WavePay</p>
+                <img src="wave.jpg" alt="WavePay ဖြင့် လက်ဖွဲ့ငွေ ပေးပို့ရန် QR ကုဒ်" loading="lazy">
+              </div>
+              <div class="gift-carousel-controls">
+                <button class="gift-carousel-arrow" type="button" data-gift-previous aria-label="ယခင် QR ကုဒ်">‹</button>
+                <span class="gift-slide-status" id="gift-slide-status" aria-live="polite" aria-atomic="true">၁ / ၃</span>
+                <button class="gift-carousel-arrow" type="button" data-gift-next aria-label="နောက် QR ကုဒ်">›</button>
+              </div>
+              <div class="gift-carousel-dots" role="group" aria-label="QR ကုဒ် ရွေးချယ်ရန်">
+                <button type="button" data-gift-dot aria-label="KBZPay QR ကုဒ်ကို ကြည့်ရန်" aria-current="true"></button>
+                <button type="button" data-gift-dot aria-label="AYA Pay QR ကုဒ်ကို ကြည့်ရန်" aria-current="false"></button>
+                <button type="button" data-gift-dot aria-label="WavePay QR ကုဒ်ကို ကြည့်ရန်" aria-current="false"></button>
+              </div>
+            </div>
+          </section>
           <p class="form-message" id="rsvp-thank-you" role="status" tabindex="-1" hidden>ပြန်ကြားချက်ပေးပို့မှုအတွက် ကျေးဇူးတင်ပါသည်။ မင်္ဂလာနေ့တွင် တွေ့ဆုံကြပါစို့။</p>
           <iframe name="google-form-response" title="Google Form ပြန်ကြားချက်ပေးပို့မှု" hidden></iframe>
         
@@ -182,5 +225,6 @@
         <span aria-hidden="true">™</span>
       </div>
     </footer>
+    <audio id="wedding-song" src="wedding%20song.mp3" preload="auto"></audio>
   </body>
 </html>

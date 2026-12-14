@@ -30,6 +30,37 @@ function updateCountdown() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
+const envelopeScene = document.querySelector("#envelope-scene");
+const openInvitationSeal = document.querySelector("#open-invitation");
+const envelopeStatus = document.querySelector("#envelope-status");
+const envelopeIntro = document.querySelector(".envelope-intro");
+const weddingSong = document.querySelector("#wedding-song");
+weddingSong.volume = 0.6;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+openInvitationSeal.addEventListener("click", () => {
+  if (envelopeScene.classList.contains("is-opening")) return;
+
+  openInvitationSeal.disabled = true;
+  envelopeStatus.textContent = "ဖိတ်စာကို ဖွင့်နေပါသည်";
+  envelopeScene.classList.add("is-opening");
+  weddingSong.play().catch(() => {});
+
+  window.setTimeout(() => {
+    envelopeIntro.classList.add("is-exiting");
+
+    window.setTimeout(() => {
+      envelopeIntro.hidden = true;
+      document.body.classList.remove("invitation-closed");
+      document.body.classList.add("invitation-open");
+      document.querySelector("#home").scrollIntoView({
+        behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+        block: "start",
+      });
+    }, prefersReducedMotion.matches ? 0 : 650);
+  }, prefersReducedMotion.matches ? 0 : 1500);
+});
+
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
 
@@ -54,6 +85,57 @@ document.addEventListener("keydown", (event) => {
 const rsvpForm = document.querySelector("#rsvp-form");
 const guestCount = document.querySelector("#guest-count");
 const rsvpThankYou = document.querySelector("#rsvp-thank-you");
+const giftCarousel = document.querySelector("#gift-carousel");
+
+if (giftCarousel) {
+  const giftSlides = [...giftCarousel.querySelectorAll("[data-gift-slide]")];
+  const giftDots = [...giftCarousel.querySelectorAll("[data-gift-dot]")];
+  const giftStatus = giftCarousel.querySelector("#gift-slide-status");
+  let currentGiftSlide = 0;
+  let swipeStart;
+
+  function showGiftSlide(index) {
+    currentGiftSlide = (index + giftSlides.length) % giftSlides.length;
+    giftSlides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== currentGiftSlide;
+      slide.setAttribute("aria-label", `${toMyanmarDigits(slideIndex + 1)} / ${toMyanmarDigits(giftSlides.length)}`);
+    });
+    giftDots.forEach((dot, dotIndex) => {
+      dot.setAttribute("aria-current", String(dotIndex === currentGiftSlide));
+    });
+    giftStatus.textContent = `${toMyanmarDigits(currentGiftSlide + 1)} / ${toMyanmarDigits(giftSlides.length)}`;
+  }
+
+  giftCarousel.querySelector("[data-gift-previous]").addEventListener("click", () => {
+    showGiftSlide(currentGiftSlide - 1);
+  });
+  giftCarousel.querySelector("[data-gift-next]").addEventListener("click", () => {
+    showGiftSlide(currentGiftSlide + 1);
+  });
+  giftDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showGiftSlide(index);
+    });
+  });
+
+  giftCarousel.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button")) return;
+    swipeStart = { x: event.clientX, y: event.clientY };
+  });
+  giftCarousel.addEventListener("pointerup", (event) => {
+    if (!swipeStart) return;
+    const deltaX = event.clientX - swipeStart.x;
+    const deltaY = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    showGiftSlide(currentGiftSlide + (deltaX < 0 ? 1 : -1));
+  });
+  giftCarousel.addEventListener("pointercancel", () => {
+    swipeStart = undefined;
+  });
+
+  showGiftSlide(0);
+}
 
 rsvpForm.elements.attendance.forEach((choice) => {
   choice.addEventListener("change", () => {
