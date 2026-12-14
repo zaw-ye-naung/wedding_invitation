@@ -35,7 +35,20 @@ const openInvitationSeal = document.querySelector("#open-invitation");
 const envelopeStatus = document.querySelector("#envelope-status");
 const envelopeIntro = document.querySelector(".envelope-intro");
 const weddingSong = document.querySelector("#wedding-song");
-weddingSong.volume = 0.6;
+const weddingSongVolume = 0.5;
+const weddingSongFadeInDuration = 10;
+const weddingSongFadeOutDuration = 10;
+let weddingSongFadeTimer;
+weddingSong.volume = 0;
+
+function updateWeddingSongVolume() {
+  const fadeIn = Math.min(weddingSong.currentTime / weddingSongFadeInDuration, 1);
+  const remaining = weddingSong.duration - weddingSong.currentTime;
+  const fadeOut = Number.isFinite(remaining) ? Math.min(remaining / weddingSongFadeOutDuration, 1) : 1;
+  weddingSong.volume = weddingSongVolume * Math.max(0, Math.min(fadeIn, fadeOut));
+}
+
+weddingSong.addEventListener("ended", () => window.clearInterval(weddingSongFadeTimer));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 openInvitationSeal.addEventListener("click", () => {
@@ -44,7 +57,10 @@ openInvitationSeal.addEventListener("click", () => {
   openInvitationSeal.disabled = true;
   envelopeStatus.textContent = "ဖိတ်စာကို ဖွင့်နေပါသည်";
   envelopeScene.classList.add("is-opening");
-  weddingSong.play().catch(() => {});
+  weddingSong.play().then(() => {
+    updateWeddingSongVolume();
+    weddingSongFadeTimer = window.setInterval(updateWeddingSongVolume, 50);
+  }).catch(() => {});
 
   window.setTimeout(() => {
     envelopeIntro.classList.add("is-exiting");
