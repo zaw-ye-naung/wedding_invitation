@@ -35,7 +35,7 @@ const openInvitationSeal = document.querySelector("#open-invitation");
 const envelopeStatus = document.querySelector("#envelope-status");
 const envelopeIntro = document.querySelector(".envelope-intro");
 const weddingSong = document.querySelector("#wedding-song");
-const weddingSongVolume = 0.5;
+const weddingSongVolume = 0.8;
 const weddingSongFadeInDuration = 10;
 const weddingSongFadeOutDuration = 10;
 let weddingSongFadeTimer;
