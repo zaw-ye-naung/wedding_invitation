@@ -78,7 +78,7 @@ body.invitation-closed .site-footer { visibility: hidden; }
 .hero h1 .couple-heart { margin-block: .4em; color: var(--gold); font-size: clamp(24px, .4em, 38px); line-height: 1.2; }
 .couple-heart { color: var(--gold); font-size: .8em; }
 .envelope-letter .couple-names { display: flex; flex-direction: column; align-items: center; line-height: 1.35; }
-.envelope-letter .couple-heart { line-height: .8; }
+.envelope-letter .couple-heart { margin-block: .2em; line-height: .8; }
 .hero-subtitle { margin: 18px 0 11px; font-family: var(--serif); font-size: 19px; }
 .hero-rule { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 14px auto 13px; color: #ddc99f; font-size: 20px; }
 .hero-rule::before, .hero-rule::after { width: 48px; height: 1px; background: rgba(221,201,159,.8); content: ""; }
@@ -112,6 +112,11 @@ h2 em { color: var(--olive); font-weight: 400; font-style: normal; }
 .story-image::before, .travel-image::before { position: absolute; z-index: 1; inset: 13px; border: 1px solid rgba(226,195,132,.72); content: ""; pointer-events: none; }
 .image-emblem { color: #e0c17f; font-family: var(--serif); font-size: clamp(90px, 14vw, 170px); line-height: 1; text-shadow: 0 2px 24px rgba(0,0,0,.2); }
 .image-caption { position: absolute; z-index: 2; right: 0; bottom: 0; padding: 10px 15px; background: var(--paper); color: var(--ink-soft); font-family: var(--serif); font-size: 11px; }
+.story-image.story-carousel { display: block; background: none; touch-action: pan-y; }
+.story-slides, .story-slide { position: absolute; inset: 0; }
+.story-slide[hidden] { display: none; }
+.story-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-carousel .image-caption { right: 12px; bottom: 12px; background: rgba(255,253,247,.94); }
 .story-copy { max-width: 450px; padding: 20px 0; }
 .story-copy h2 { margin-bottom: 23px; }
 .story-copy > p:not(.eyebrow):not(.signature) { color: var(--ink-soft); font-size: 13px; }
@@ -138,6 +143,7 @@ h2 em { color: var(--olive); font-weight: 400; font-style: normal; }
 .travel-copy h2 { margin-bottom: 19px; }
 .travel-copy > p:not(.eyebrow) { color: var(--ink-soft); font-size: 13px; }
 .travel-image { height: 470px; }
+.travel-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .travel-note { display: flex; gap: 15px; margin-top: 22px; }
 .travel-note-icon { padding-top: 2px; color: var(--gold); font-size: 13px; }
 .travel-note p { margin: 0; color: var(--ink-soft); font-size: 11px; }
