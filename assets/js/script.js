@@ -157,6 +157,40 @@ if (giftCarousel) {
   showGiftSlide(0);
 }
 
+const storyCarousel = document.querySelector("#story-carousel");
+
+if (storyCarousel) {
+  const storySlides = [...storyCarousel.querySelectorAll("[data-story-slide]")];
+  let currentStorySlide = 0;
+  let storySwipeStart;
+
+  function showStorySlide(index) {
+    currentStorySlide = (index + storySlides.length) % storySlides.length;
+    storySlides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== currentStorySlide;
+      slide.setAttribute("aria-label", `${toMyanmarDigits(slideIndex + 1)} / ${toMyanmarDigits(storySlides.length)}`);
+    });
+  }
+
+  storyCarousel.addEventListener("pointerdown", (event) => {
+    storySwipeStart = { x: event.clientX, y: event.clientY };
+  });
+  storyCarousel.addEventListener("pointerup", (event) => {
+    if (!storySwipeStart) return;
+    const deltaX = event.clientX - storySwipeStart.x;
+    const deltaY = event.clientY - storySwipeStart.y;
+    storySwipeStart = undefined;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    showStorySlide(currentStorySlide + (deltaX < 0 ? 1 : -1));
+  });
+  storyCarousel.addEventListener("pointercancel", () => {
+    storySwipeStart = undefined;
+  });
+
+  showStorySlide(0);
+  window.setInterval(() => showStorySlide(currentStorySlide + 1), 2000);
+}
+
 rsvpForm.elements.attendance.forEach((choice) => {
   choice.addEventListener("change", () => {
     const attending = rsvpForm.elements.attendance.value === "attending";
