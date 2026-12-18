@@ -55,7 +55,7 @@ function startScrollReveals() {
   if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) return;
 
   const revealTargets = document.querySelectorAll(
-    ".welcome > *, .story-image, .story-copy > *, .section-heading > *, .detail-card, .quote-band > *, .travel-copy > *, .travel-image, .rsvp-inner > *, .site-footer > *",
+    ".welcome > *, .countdown-item, .story-image, .story-copy > *, .section-heading > *, .detail-card, .quote-band > *, .travel-copy > *, .travel-note, .travel-image, .rsvp-inner > *, #rsvp-form > .form-row, #rsvp-form > .button, .gift-section > *, .gift-slide, .gift-carousel-controls, .gift-carousel-dots, .site-footer > *",
   );
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -66,7 +66,14 @@ function startScrollReveals() {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
+  const revealIndexes = new Map();
   revealTargets.forEach((target) => {
+    const parent = target.parentElement;
+    const index = revealIndexes.get(parent) ?? 0;
+    revealIndexes.set(parent, index + 1);
+    target.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 90}ms`);
+    if (target.matches(".story-image")) target.dataset.revealDirection = "left";
+    if (target.matches(".travel-image")) target.dataset.revealDirection = "right";
     target.classList.add("will-reveal");
     revealObserver.observe(target);
   });
